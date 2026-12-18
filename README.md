@@ -1,290 +1,229 @@
-📚 Library Management System — MySQL
+# 📚 Library Management System | MySQL
 
-A relational Library Management System built in MySQL Workbench. This project demonstrates database design, relationships, data insertion, and practical SQL analysis queries for managing books, authors, categories, members, librarians, borrowings, and fines.
+<p align="center">
+  <b>A Relational Database Project using MySQL</b>
+</p>
 
-🎯 Project Objective
+<p align="center">
+  🗄️ Database Design • 🔗 Relationships • 📊 SQL Analysis
+</p>
 
-The goal of this project is to design and work with a relational database that can support common library operations, including:
+---
 
-Managing books and authors
+## 📌 Project Overview
 
-Organizing books by category
+The **Library Management System** is a relational database project developed using **MySQL Workbench**.
 
-Managing library members and librarians
+This project demonstrates database design, table relationships, data manipulation, and practical SQL queries to manage books, authors, categories, members, librarians, borrowings, and fines.
 
-Tracking book borrowings and returns
+It also explores real-world library operations through SQL analysis and reporting queries.
 
-Identifying overdue books
+## 🎯 Project Objectives
 
-Managing fines and payment status
+The main objectives of this project are:
 
-Performing analytical queries on library data
+- 📖 Manage books and author information.
+- 🏷️ Organize books into different categories.
+- 👥 Maintain library member and librarian records.
+- 🔄 Track book borrowings and returns.
+- ⏰ Identify overdue books.
+- 💰 Manage fines and payment status.
+- 📊 Perform analytical queries to extract meaningful insights.
 
-🛠️ Tools & Technologies
+## 🛠️ Tools & Technologies
 
-MySQL
+| Technology | Purpose |
+|---|---|
+| MySQL | Database management |
+| MySQL Workbench | Database development |
+| SQL | Querying and data analysis |
+| RDBMS | Relational database design |
 
-MySQL Workbench
-
-SQL
-
-Relational Database Management System (RDBMS)
 ## 🗺️ Database Schema
 
-![Library Database Schema](library.jpeg)
+The database follows a relational structure with primary keys and foreign keys to establish relationships between tables.
+
+**Main relationships:**
+- Books are connected to Authors and Categories.
+- Borrowings connects Books, Members, and Librarians.
+- Fines are connected to Borrowings through a foreign key.
 
-The SQL script contains the database creation, table definitions, sample data, and analysis queries.
+## 📋 Database Tables
 
-📋 Database Tables
+The database consists of seven main tables:
 
-The database is organized around the following tables:
+| Table Name | Description |
+|---|---|
+| Authors | Stores author information and country |
+| Categories | Stores book categories and descriptions |
+| Books | Stores book details, publication year, and copy availability |
+| Members | Stores library member information |
+| Librarians | Stores librarian information |
+| Borrowings | Tracks issued books, due dates, and return dates |
+| Fines | Stores fines and payment status |
 
-Table
+## 📊 Project Data
 
-Purpose
+The project includes sample records across the following tables:
 
-Authors
+| Table | Records |
+|---|---:|
+| Authors | 100 |
+| Categories | 15 |
+| Books | 100 |
+| Members | 100 |
+| Librarians | 10 |
+| Borrowings | 50 |
+| Fines | 20 |
+
+**Total sample records: 395**
 
-Stores author information and country
+## 🔑 SQL Concepts & Skills Practiced
 
-Categories
+### 1️⃣ Database & Table Design
+- CREATE DATABASE
+- USE
+- CREATE TABLE
+- Primary Keys
+- Foreign Keys
+- NOT NULL
+- UNIQUE
+- ALTER TABLE
 
-Stores book categories and descriptions
+### 2️⃣ Data Manipulation & Retrieval
+- INSERT INTO
+- SELECT
+- WHERE
+- ORDER BY
+- LIMIT
 
-Books
+### 3️⃣ Aggregate Functions
+- COUNT()
+- SUM()
+- AVG()
+- MAX()
+- GROUP BY
+- HAVING
+
+### 4️⃣ Joins
+- INNER JOIN
+- LEFT JOIN
 
-Stores book details, publication year, and copy availability
+Used to retrieve related information from multiple tables.
 
-Members
+### 5️⃣ Subqueries
 
-Stores library member information
+Used to identify:
+- Books above the average number of copies.
+- Books with the highest number of copies.
+- Members who have borrowed books.
+- Books that have never been borrowed.
+- Members with the highest borrowing activity.
 
-Librarians
+### 6️⃣ Common Table Expressions (CTEs)
 
-Stores librarian information
+Used through WITH clauses for:
+- Category summaries.
+- Fine summaries.
 
-Borrowings
+### 7️⃣ Date Functions
 
-Tracks books issued to members, due dates, and return dates
+- YEAR()
+- CURDATE()
+- DATEDIFF()
 
-Fines
+Used for membership-year analysis, identifying overdue books, and calculating late-return days.
 
-Stores fines related to borrowings and payment status
+### 8️⃣ Window Functions
 
-The Books table connects to Authors and Categories, while Borrowings connects books, members, and librarians. Fines is connected to Borrowings through a foreign key.
+- RANK()
+- ROW_NUMBER()
 
-📊 Project Data
+Used for:
+- Ranking books by total copies.
+- Ranking members by borrowing activity.
 
-The SQL script includes sample data for:
+### 9️⃣ Views
 
-100 authors
+Two reusable database views were created:
 
-15 categories
+- **BookDetails** – Combines book information with related details.
+- **BorrowingDetails** – Combines borrowing information from related tables.
 
-100 books
+## 🔍 SQL Analysis & Business Questions
 
-100 members
+This project answers practical questions related to library operations:
 
-10 librarians
+📚 **Book Analysis**
+- What is the total number of books?
+- How many copies are available?
+- How many copies are currently borrowed?
+- Which books are the newest?
+- Which books have never been borrowed?
 
-50 borrowing records
+👥 **Member Analysis**
+- Which members have never borrowed a book?
+- Which members have borrowed more than one book?
+- Which members borrowed the most books?
 
-20 fine records
+📊 **Borrowing Analysis**
+- What are the top 5 most-borrowed books?
+- Which categories contain more than 5 books?
+- Which books are currently overdue?
+- How many days late was a returned book?
 
-🔑 SQL Concepts Practiced
+💰 **Fine Analysis**
+- What is the total amount of paid fines?
+- What is the total amount of unpaid fines?
 
-Database & Table Design
+## 🚀 How to Run the Project
 
-CREATE DATABASE
+Follow these steps to execute the project:
 
-USE
+1. Install MySQL and MySQL Workbench.
+2. Clone or download this repository.
+3. Open `library.sql` in MySQL Workbench.
+4. Execute the SQL script from the beginning.
+5. The `library_management` database and its tables will be created.
+6. Sample data will be inserted into the tables.
+7. Execute the analysis queries to explore the database.
 
-CREATE TABLE
+**Note:** Execute the SQL script in the intended order because tables have foreign-key dependencies.
 
-Primary Keys
+## 💡 Key Learning Outcomes
 
-Foreign Keys
+Through this project, I gained practical experience in:
 
-NOT NULL
+- Designing relational databases.
+- Creating normalized and connected tables.
+- Implementing primary and foreign key relationships.
+- Writing SQL queries for real-world scenarios.
+- Joining multiple tables.
+- Performing data aggregation and analysis.
+- Using subqueries and CTEs.
+- Applying SQL window functions.
+- Creating reusable database views.
+- Working with date functions and overdue calculations.
 
-UNIQUE
+## 🔮 Future Improvements
 
-ALTER TABLE
+Possible enhancements for this project include:
 
-Data Manipulation
+- Adding stored procedures for common library operations.
+- Implementing triggers for automatic fine calculation.
+- Adding indexes for query performance optimization.
+- Developing a frontend application connected to the database.
+- Building a reporting dashboard using the database.
 
-INSERT INTO
+## 👩‍💻 Author
 
-SELECT
+**Chethna**
 
-WHERE
+🎯 Aspiring Data Analyst 
 
-ORDER BY
+**Technical Skills:** MySQL | SQL | Excel | Data Analysis
 
-LIMIT
+---
 
-Aggregation
+⭐ If you find this project useful, feel free to explore the repository and share your feedback!
 
-COUNT()
-
-SUM()
-
-AVG()
-
-MAX()
-
-GROUP BY
-
-HAVING
-
-Joins
-
-INNER JOIN
-
-LEFT JOIN
-
-Subqueries
-
-The project uses subqueries to find information such as:
-
-Books above the average number of copies
-
-Books with the highest number of copies
-
-Members who have borrowed books
-
-Books that have never been borrowed
-
-Members with the highest borrowing activity
-
-Common Table Expressions (CTEs)
-
-The project uses WITH clauses for category and fine summaries.
-
-Date Functions
-
-YEAR()
-
-CURDATE()
-
-DATEDIFF()
-
-These are used for membership-year analysis, overdue books, and calculating days late.
-
-Window Functions
-
-The project also demonstrates:
-
-RANK()
-
-ROW_NUMBER()
-
-Ranking books by total copies
-
-Ranking members by number of borrowings
-
-Views
-
-Two database views are created:
-
-BookDetails
-
-BorrowingDetails
-
-These views combine information from multiple related tables for easier querying.
-
-🔍 Example Analysis Performed
-
-The project answers practical library-management questions such as:
-
-What is the total number of books?
-
-How many copies are available?
-
-How many copies are currently borrowed?
-
-Which books are the newest?
-
-Which books have never been borrowed?
-
-Which members have never borrowed a book?
-
-What are the top 5 most-borrowed books?
-
-Which categories contain more than 5 books?
-
-Which members have borrowed more than one book?
-
-Which books are currently overdue?
-
-How many days late was a returned book?
-
-What is the total amount of paid fines?
-
-What is the total amount of unpaid fines?
-
-Which members borrowed the most books?
-
-🚀 How to Run the Project
-
-Install MySQL and MySQL Workbench.
-
-Clone or download this repository.
-
-Open library.sql in MySQL Workbench.
-
-Execute the script from the beginning.
-
-The library_management database and its tables will be created.
-
-Sample data will be inserted.
-
-Run the analysis queries to explore the database.
-
-Note: Run the SQL script in the intended order because tables have foreign-key dependencies.
-
-💡 Key Learning Outcomes
-
-This project helped me practice:
-
-Relational database design
-
-Creating normalized, connected tables
-
-Primary and foreign key relationships
-
-Writing practical SQL queries
-
-Joining multiple tables
-
-Aggregating and analyzing data
-
-Using subqueries and CTEs
-
-Using SQL window functions
-
-Creating reusable database views
-
-Working with dates and overdue calculations
-
-📌 Future Improvements
-
-Possible future enhancements include:
-
-Adding stored procedures for common library operations
-
-Adding triggers for automatic fine calculation
-
-Adding indexes for performance optimization
-
-Creating a frontend application connected to the database
-
-Building a reporting dashboard using the database
-
-👤 Author
-
-Chethna M
-
-Aspiring Data Analyst / AI & ML Professional
-
-⭐ If you find this project useful, feel free to explore the repository.
